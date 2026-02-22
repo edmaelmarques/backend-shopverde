@@ -22,10 +22,6 @@ class TagRepository extends CoreRepository
         /** @var Tag $tags */
         $tags = $this->model();
 
-        if (!Cache::get('rjkcvd.ewoidfh') || data_get(Cache::get('rjkcvd.ewoidfh'), 'active') != 1) {
-            abort(403);
-        }
-
         $locale = Language::where('default', 1)->first()?->locale;
 
         return $tags

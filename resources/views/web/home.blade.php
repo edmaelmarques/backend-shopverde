@@ -5,7 +5,7 @@
 @section('content')
 
 {{-- SEARCH BAR --}}
-<section class="bg-[#f2f4f5] border-b border-gray-200 py-16 shadow-sm">
+<section class="bg-[#f2f4f5] py-16 ">
     <div class="w-[90%] mx-auto px-4 sm:px-6 lg:px-6">
         <form action="#" method="GET"
               class="flex flex-col sm:flex-row gap-2 sm:gap-0 rounded-xl sm:overflow-hidden  sm:shadow-sm"
@@ -64,7 +64,7 @@
 @if($categories->isNotEmpty())
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-    <h2 class="text-xl font-bold text-gray-900 text-center mb-8">Categorias Principais</h2>
+    <h2 class="text-2xl font-bold text-gray-900 text-center mb-8">Principais Categorias</h2>
 
     <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-9 gap-4">
         @foreach($categories as $category)
@@ -72,7 +72,7 @@
                class="flex flex-col items-center gap-2 group">
 
                 {{-- Círculo com imagem ou ícone fallback --}}
-                <div class="w-16 h-16 rounded-full bg-gray-100 group-hover:bg-[#23e5db]/20 border-2 border-transparent group-hover:border-[#23e5db] transition-all overflow-hidden flex items-center justify-center shadow-sm">
+                <div class="w-20 h-20 rounded-full bg-gray-100 group-hover:bg-[#23e5db]/20 border-2 border-transparent group-hover:border-[#23e5db] transition-all overflow-hidden flex items-center justify-center shadow-sm">
                     @if($category->img)
                         <img
                             src="{{ $category->img }}"
@@ -80,15 +80,11 @@
                             class="w-full h-full object-cover"
                             loading="lazy"
                         >
-                    @else
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
                     @endif
                 </div>
 
                 {{-- Nome da categoria --}}
-                <span class="text-xs text-center text-gray-700 group-hover:text-[#1a1a2e] font-medium leading-tight line-clamp-2 max-w-[72px]">
+                <span class="text-sm text-center text-gray-700 group-hover:text-[#1a1a2e] font-semibold leading-tight line-clamp-4 max-w-[90px]">
                     {{ $category->translation?->title ?? $category->slug }}
                 </span>
 
@@ -120,6 +116,42 @@
                     </div>
                 @endif
             </a>
+        @endforeach
+    </div>
+
+</section>
+@endif
+
+{{-- NOVOS ANÚNCIOS --}}
+@if($newProducts->isNotEmpty())
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-gray-900">Novos Anúncios</h2>
+        <a href="#" class="text-sm font-medium text-[#23e5db] hover:underline">Ver todos</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 sm:gap-6">
+        @foreach($newProducts as $product)
+            <x-product-card :product="$product" />
+        @endforeach
+    </div>
+
+</section>
+@endif
+
+{{-- ANÚNCIOS EM DESTAQUE --}}
+@if($featuredProducts->isNotEmpty())
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-gray-100">
+
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-gray-900">Mais Vistos</h2>
+        <a href="#" class="text-sm font-medium text-[#23e5db] hover:underline">Ver todos</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 sm:gap-6">
+        @foreach($featuredProducts as $product)
+            <x-product-card :product="$product" />
         @endforeach
     </div>
 

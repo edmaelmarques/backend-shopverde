@@ -22,10 +22,6 @@ class UnitRepository extends CoreRepository
      */
     public function unitsPaginate(array $filter = []): LengthAwarePaginator
     {
-       if (!Cache::get('rjkcvd.ewoidfh') || data_get(Cache::get('rjkcvd.ewoidfh'), 'active') != 1) {
-           abort(403);
-       }
-
         $locale = Language::where('default', 1)->first()?->locale;
 
         return $this->model()

@@ -23,10 +23,6 @@ class TransactionRepository extends CoreRepository
      */
     public function paginate(array $filter): LengthAwarePaginator
     {
-        if (!Cache::get('rjkcvd.ewoidfh') || data_get(Cache::get('rjkcvd.ewoidfh'), 'active') != 1) {
-            abort(403);
-        }
-
         return $this->model()
             ->filter($filter)
             ->with([
@@ -44,10 +40,6 @@ class TransactionRepository extends CoreRepository
      */
     public function show(int $id): ?Transaction
     {
-        if (!Cache::get('rjkcvd.ewoidfh') || data_get(Cache::get('rjkcvd.ewoidfh'), 'active') != 1) {
-            abort(403);
-        }
-
         return $this->model()
             ->with([
                 'payable',

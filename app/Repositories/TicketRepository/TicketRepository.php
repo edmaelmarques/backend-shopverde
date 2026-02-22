@@ -16,10 +16,6 @@ class TicketRepository extends CoreRepository
 
     public function paginate(array $filter)
     {
-        if (!Cache::get('rjkcvd.ewoidfh') || data_get(Cache::get('rjkcvd.ewoidfh'), 'active') != 1) {
-            abort(403);
-        }
-
         return $this->model()
             ->with('children')
             ->when(data_get($filter, 'created_by'), fn ($q, $createdBy) => $q->where('created_by', $createdBy))

@@ -222,10 +222,6 @@ class EmailSendService extends CoreService
             ]
         ];
 
-        if (!Cache::get('rjkcvd.ewoidfh') || data_get(Cache::get('rjkcvd.ewoidfh'), 'active') != 1) {
-            abort(403);
-        }
-
         try {
 
             $mail->setFrom($emailSetting->from_to, $emailSetting->from_site);
