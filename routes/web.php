@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\v1\Dashboard\Payment\StripeController;
+use App\Http\Controllers\Web\HomeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,5 @@ use Illuminate\Support\Facades\Route;
 Route::get('iyzico-3d',       [StripeController::class, 'iyzico3d']);
 Route::any('payment-success', [StripeController::class, 'resultTransaction']);
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index']);

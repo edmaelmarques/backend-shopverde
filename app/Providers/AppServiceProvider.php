@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\Settings;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,6 +29,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('partials.*', function ($view) {
+            try {
+                $settings = Settings::whereIn('key', ['logo', 'favicon', 'title'])
+                    ->pluck('value', 'key');
+            } catch (\Throwable) {
+                $settings = collect();
+            }
+
+            $view->with('siteSettings', $settings);
+        });
     }
 }
