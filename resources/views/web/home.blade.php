@@ -7,15 +7,16 @@
 {{-- SEARCH BAR --}}
 <section class="bg-[#f2f4f5] py-16 ">
     <div class="w-[90%] mx-auto px-4 sm:px-6 lg:px-6">
-        <form action="#" method="GET"
-              class="flex flex-col sm:flex-row gap-2 sm:gap-0 rounded-xl sm:overflow-hidden  sm:shadow-sm"
-              x-data="{ location: 'Todo o país' }">
+        <form action="{{ route('search') }}" method="GET"
+              class="flex flex-col sm:flex-row gap-2 sm:gap-0 rounded-xl sm:shadow-sm"
+              x-data="{ location: 'Todo o país', open: false }"
+              @click.outside="open = false">
+
+            <input type="hidden" name="city" :value="location">
 
             {{-- Campo de busca --}}
             <div class="flex py-[2px] items-center flex-1 bg-white px-4 shadow-sm rounded-xl sm:rounded-none sm:border-0 sm:border-r">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
-                </svg>
+                <x-icons.search class="w-5 h-5 text-gray-400 shrink-0" />
                 <input
                     type="text"
                     name="q"
@@ -25,24 +26,23 @@
             </div>
 
             {{-- Seletor de localização --}}
-            <div class="relative flex items-center bg-white px-4 border border-gray-300 rounded-lg sm:rounded-none sm:border-0 sm:border-r sm:w-52 cursor-pointer"
-                 x-data="{ open: false }" @click.outside="open = false">
-                <button type="button" class="flex items-center gap-2 w-full text-sm py-3 text-gray-700" @click="open = !open">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
+            <div class="relative flex items-center bg-white px-4 border border-gray-300 rounded-lg sm:rounded-none sm:border-0 sm:border-r sm:w-52 cursor-pointer">
+                <button type="button" class="flex items-center gap-2 w-full text-sm py-3 text-gray-700" @click.stop="open = !open">
+                    <x-icons.location class="w-5 h-5 text-gray-400 shrink-0" />
                     <span x-text="location" class="truncate"></span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-auto text-gray-400 shrink-0 transition-transform" :class="open && 'rotate-180'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                    </svg>
+                    <x-icons.chevron-down class="w-4 h-4 ml-auto text-gray-400 shrink-0 transition-transform" x-bind:class="open ? 'rotate-180' : ''" />
                 </button>
-                <div x-show="open" x-transition class="absolute left-0 top-full mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-30 py-1">
-                    @foreach(['Todo o país', 'Lisboa', 'Porto', 'Braga', 'Coimbra', 'Faro', 'Setúbal', 'Aveiro'] as $city)
+                <div x-show="open" x-transition @click.stop class="absolute left-0 top-full mt-1 w-56 bg-white border border-gray-200 rounded-lg shadow-lg z-50 py-1 max-h-60 overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-300 [&::-webkit-scrollbar-thumb]:rounded-full">
+                    <button type="button"
+                        class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition"
+                        @click="location = 'Todo o país'; open = false">
+                        Todo o país
+                    </button>
+                    @foreach($cities as $cityName)
                         <button type="button"
                             class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition"
-                            @click="location = '{{ $city }}'; open = false">
-                            {{ $city }}
+                            @click="location = '{{ addslashes($cityName) }}'; open = false">
+                            {{ $cityName }}
                         </button>
                     @endforeach
                 </div>
@@ -51,9 +51,7 @@
             {{-- Botão pesquisar --}}
             <button type="submit"
                     class="flex items-center justify-center gap-2 bg-[#1a1a2e] hover:bg-[#23293f] text-white font-semibold text-sm px-7 py-3 rounded-lg sm:rounded-none transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
-                </svg>
+                <x-icons.search />
                 Pesquisar
             </button>
         </form>

@@ -19,3 +19,4 @@ Route::any('payment-success', [StripeController::class, 'resultTransaction']);
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/home', [HomeController::class, 'index']);
+Route::get('/search', [HomeController::class, 'search'])->name('search');
