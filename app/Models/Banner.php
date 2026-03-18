@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Likable;
 use App\Traits\Loadable;
 use Database\Factories\BannerFactory;
@@ -53,7 +54,7 @@ use Illuminate\Support\Carbon;
  */
 class Banner extends Model
 {
-    use HasFactory, Loadable, Likable;
+    use HasFactory, HasImgUrl, Loadable, Likable;
 
     protected $guarded = ['id'];
 

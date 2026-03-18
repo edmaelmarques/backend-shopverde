@@ -78,6 +78,26 @@ class Gallery extends Model
         self::OTHER             => self::OTHER,
     ];
 
+    public function getPathAttribute($value): ?string
+    {
+        if (empty($value)) {
+            return null;
+        }
+
+        if (str_starts_with($value, 'http')) {
+            return $value;
+        }
+
+        return rtrim((string) config('app.img_host'), '/') . '/' . ltrim($value, '/');
+    }
+
+    public function setPathAttribute($value): void
+    {
+        $this->attributes['path'] = $value
+            ? str_replace((string) config('app.img_host'), '', $value)
+            : null;
+    }
+
     public function loadable(): MorphTo
     {
         return $this->morphTo('loadable');

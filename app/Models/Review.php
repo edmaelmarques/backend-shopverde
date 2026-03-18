@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Loadable;
 use App\Traits\UserSearch;
 use Database\Factories\ReviewFactory;
@@ -52,7 +53,7 @@ use Illuminate\Support\Carbon;
  */
 class Review extends Model
 {
-    use HasFactory, Loadable, UserSearch;
+    use HasFactory, HasImgUrl, Loadable, UserSearch;
 
     protected $guarded = ['id'];
 

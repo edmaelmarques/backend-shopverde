@@ -4,9 +4,9 @@
 
             {{-- Logo --}}
             <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0">
-                @if($siteSettings->get('logo') || $siteSettings->get('favicon'))
+                @if($siteSettings->get('logo'))
                     <img
-                        src="{{ $siteSettings->get('logo') ?? $siteSettings->get('favicon') }}"
+                        src="{{ $siteSettings->get('logo') }}"
                         alt="{{ $siteSettings->get('title', config('app.name')) }}"
                         class="h-9 w-auto object-contain"
                     >

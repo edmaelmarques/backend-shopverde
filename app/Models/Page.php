@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Loadable;
 use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
@@ -36,7 +37,7 @@ use Illuminate\Support\Collection;
  */
 class Page extends Model
 {
-    use Loadable;
+    use HasImgUrl, Loadable;
 
     public $guarded = ['id'];
 

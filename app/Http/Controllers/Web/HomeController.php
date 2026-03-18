@@ -53,8 +53,20 @@ class HomeController extends Controller
 
     public function search(Request $request): View
     {
-        $query    = $request->input('q', '');
-        $cityName = $request->input('city', '');
+        $query     = $request->input('q', '');
+        $cityName  = $request->input('city', '');
+        $categoryId = $request->input('category', '');
+        $priceMin  = $request->input('price_min', '');
+        $priceMax  = $request->input('price_max', '');
+        $sort      = $request->input('sort', 'new');
+
+        $categoryIdFilter = is_numeric($categoryId) ? (int) $categoryId : null;
+        $priceMinFilter   = is_numeric($priceMin) ? (float) $priceMin : null;
+        $priceMaxFilter   = is_numeric($priceMax) ? (float) $priceMax : null;
+
+        if ($priceMinFilter !== null && $priceMaxFilter !== null && $priceMinFilter > $priceMaxFilter) {
+            [$priceMinFilter, $priceMaxFilter] = [$priceMaxFilter, $priceMinFilter];
+        }
 
         $cityId = null;
         if ($cityName && $cityName !== 'Todo o país') {
@@ -64,10 +76,25 @@ class HomeController extends Controller
 
         $products = Product::where('status', Product::PUBLISHED)
             ->where('active', true)
-            ->with(['translation', 'city.translations', 'area.translations'])
+            ->with(['translation', 'city.translations', 'area.translations', 'category.translation'])
             ->when($query, fn($q) => $q->whereHas('translation', fn($q) => $q->where('title', 'like', "%{$query}%")))
             ->when($cityId, fn($q) => $q->where('city_id', $cityId))
-            ->latest()
+            ->when($categoryIdFilter, function ($q) use ($categoryIdFilter) {
+                $category = Category::with('children:id,parent_id')->select(['id'])->find($categoryIdFilter);
+                $ids = array_merge([$categoryIdFilter], $category?->children?->pluck('id')?->toArray() ?? []);
+                $q->whereIn('category_id', $ids);
+            })
+            ->when($priceMinFilter !== null, fn($q) => $q->where('price', '>=', $priceMinFilter))
+            ->when($priceMaxFilter !== null, fn($q) => $q->where('price', '<=', $priceMaxFilter))
+            ->when($sort, function ($q) use ($sort) {
+                match ($sort) {
+                    'old'        => $q->orderBy('created_at'),
+                    'price_asc'  => $q->orderBy('price'),
+                    'price_desc' => $q->orderByDesc('price'),
+                    'views'      => $q->orderByDesc('views_count'),
+                    default      => $q->latest(),
+                };
+            })
             ->paginate(16)
             ->withQueryString();
 
@@ -78,6 +105,14 @@ class HomeController extends Controller
             ->filter()
             ->values();
 
-        return view('web.search', compact('products', 'query', 'cityName', 'cities'));
+        $categories = Category::where('type', Category::MAIN)
+            ->where('active', true)
+            ->with('translation')
+            ->orderBy('id')
+            ->get();
+
+        $currency = Currency::currenciesList()->firstWhere('default', true);
+
+        return view('web.search', compact('products', 'query', 'cityName', 'cities', 'categories', 'categoryId', 'priceMin', 'priceMax', 'sort', 'currency'));
     }
 }

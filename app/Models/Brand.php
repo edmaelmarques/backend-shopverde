@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Loadable;
 use App\Traits\MetaTagable;
 use Database\Factories\BrandFactory;
@@ -50,7 +51,7 @@ use Illuminate\Support\Carbon;
  */
 class Brand extends Model
 {
-    use HasFactory, Loadable, MetaTagable;
+    use HasFactory, HasImgUrl, Loadable, MetaTagable;
 
     protected $guarded = ['id'];
 

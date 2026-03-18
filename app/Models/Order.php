@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Payable;
 use App\Traits\Reviewable;
 use App\Traits\UserSearch;
@@ -56,7 +57,7 @@ use Schema;
  */
 class Order extends Model
 {
-    use HasFactory, Payable, Reviewable, UserSearch;
+    use HasFactory, HasImgUrl, Payable, Reviewable, UserSearch;
 
     protected $guarded = ['id'];
 

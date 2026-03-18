@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Loadable;
 use App\Traits\Reviewable;
 use Database\Factories\BlogFactory;
@@ -55,7 +56,7 @@ use Illuminate\Support\Carbon;
  */
 class Blog extends Model
 {
-    use HasFactory, Loadable, Reviewable;
+    use HasFactory, HasImgUrl, Loadable, Reviewable;
 
     protected $guarded = ['id'];
 

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Loadable;
 use Database\Factories\LanguageFactory;
 use Eloquent;
@@ -38,7 +39,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Language extends Model
 {
-    use HasFactory, Loadable;
+    use HasFactory, HasImgUrl, Loadable;
 
     protected $guarded = ['id'];
 

@@ -33,6 +33,16 @@ class AppServiceProvider extends ServiceProvider
             try {
                 $settings = Settings::whereIn('key', ['logo', 'favicon', 'title'])
                     ->pluck('value', 'key');
+
+                $imgHost = rtrim((string) config('app.img_host'), '/');
+
+                foreach (['logo', 'favicon'] as $imgKey) {
+                    $val = $settings->get($imgKey);
+
+                    if (!empty($val) && !str_starts_with($val, 'http')) {
+                        $settings[$imgKey] = $imgHost . '/' . ltrim($val, '/');
+                    }
+                }
             } catch (\Throwable) {
                 $settings = collect();
             }

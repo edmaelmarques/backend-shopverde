@@ -64,7 +64,7 @@ class FileHelper
             return [
                 'status' => true,
                 'code'   => ResponseError::NO_ERROR,
-                'data'   => config('app.img_host') . (!data_get($isAws, 'value') ? str_replace('public/', 'storage/', $url) : $url)
+                'data'   => !data_get($isAws, 'value') ? str_replace('public/', 'storage/', $url) : $url
             ];
         } catch (Throwable $e) {
 
@@ -89,7 +89,9 @@ class FileHelper
      */
     public static function deleteFile($path): mixed
     {
-        return Gallery::where('path', $path)->delete();
+        $relativePath = str_replace((string) config('app.img_host'), '', $path);
+
+        return Gallery::where('path', $relativePath)->delete();
     }
 
 }

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Loadable;
 use App\Traits\UserSearch;
 use Database\Factories\UserFactory;
@@ -132,6 +133,7 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens,
         HasFactory,
+        HasImgUrl,
         HasRoles,
         Loadable,
         UserSearch;

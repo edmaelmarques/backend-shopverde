@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\HasImgUrl;
 use App\Traits\Loadable;
 use App\Traits\Regions;
 use Eloquent;
@@ -38,7 +39,7 @@ use Illuminate\Support\Collection;
  */
 class Country extends Model
 {
-    use Loadable, Regions;
+    use HasImgUrl, Loadable, Regions;
 
     public $guarded    = ['id'];
     public $timestamps = false;

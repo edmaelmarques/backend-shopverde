@@ -7,6 +7,7 @@ use App\Addons\AdsPackage\Models\ProductAdsPackage;
 use App\Traits\Areas;
 use App\Traits\Cities;
 use App\Traits\Countries;
+use App\Traits\HasImgUrl;
 use App\Traits\Likable;
 use App\Traits\Loadable;
 use App\Traits\MetaTagable;
@@ -102,7 +103,7 @@ use Schema;
  */
 class Product extends Model
 {
-    use HasFactory, Loadable, Reviewable, Likable, SetCurrency, MetaTagable, SoftDeletes, Regions, Countries, Cities, Areas;
+    use HasFactory, HasImgUrl, Loadable, Reviewable, Likable, SetCurrency, MetaTagable, SoftDeletes, Regions, Countries, Cities, Areas;
 
     protected $guarded = ['id'];
 
